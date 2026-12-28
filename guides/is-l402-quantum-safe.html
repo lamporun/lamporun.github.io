@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is L402 quantum-safe? What holds and what breaks · Lampo</title>
+<meta name="description" content="The L402 credential rests on hashes and would survive a quantum computer that breaks elliptic curves. The Lightning payment under it would not. What holds, what breaks, and what to do today.">
+<link rel="canonical" href="https://lampo.run/guides/is-l402-quantum-safe.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Is L402 quantum-safe? What holds and what breaks">
+<meta property="og:description" content="The L402 credential rests on hashes and would survive a quantum computer that breaks elliptic curves. The Lightning payment under it would not.">
+<meta property="og:image" content="https://lampo.run/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#0b0d10;--card:#13171c;--ink:#e8eaed;--muted:#9aa3ad;--line:#232a31;--accent:#f7b500;--code:#0f1216;--ok:#3fb950;--bad:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fafaf7;--card:#ffffff;--ink:#16191d;--muted:#5d6670;--line:#e3e5e8;--accent:#b37f00;--code:#f3f4f1;--ok:#1a7f37;--bad:#cf222e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}a{color:var(--accent)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:28px}.top a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.top img{border-radius:8px}h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;margin:0 0 12px}h2{font-size:1.25rem;margin:36px 0 10px}
+.lead{color:var(--muted);font-size:1.1rem}pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}li{margin-bottom:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:22px 0}
+.cta{display:inline-block;background:var(--accent);color:#111;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;margin-top:6px}
+.note{color:var(--muted);font-size:.92rem}footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:var(--muted);font-size:.9rem}
+.tbl{overflow-x:auto;margin:22px 0}table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}</style>
+</head>
+<body><main>
+<div class="top"><a href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Lampo</span></a></div>
+<h1>Is L402 quantum-safe?</h1>
+<div class="box"><strong>Lampo stopped selling in December 2026.</strong> This guide stays online as a reference: the flow is the same with any L402 seller, but the lampo.run endpoints in the examples no longer answer.</div>
+
+<p class="lead">Partly. The L402 credential rests on hashes and would survive a quantum computer that breaks elliptic curves. The Lightning payment under it would not. Here is what holds, what breaks, and what we changed at Lampo.</p>
+
+<div class="box">No quantum computer can do this today, and nobody knows when one will. This page is about what depends on what, not about dates.</div>
+
+<div class="tbl"><table>
+<tr><th>Part</th><th>Rests on</th><th>If secp256k1 is broken</th></tr>
+<tr><td>Macaroon (the credential)</td><td>HMAC-SHA256</td><td class="ok">Holds</td></tr>
+<tr><td>Proof of payment (preimage)</td><td>SHA-256</td><td class="ok">Holds</td></tr>
+<tr><td>HTTPS to lampo.run</td><td>X25519 + ML-KEM key exchange</td><td class="ok">Recorded traffic stays sealed</td></tr>
+<tr><td>Invoices and node identities</td><td>secp256k1 signatures</td><td class="bad">Forgeable</td></tr>
+<tr><td>Funds in public channels</td><td>secp256k1 keys, announced in gossip</td><td class="bad">Exposed</td></tr>
+<tr><td>Privacy of Lightning traffic</td><td>secp256k1 key agreement</td><td class="bad">Readable later</td></tr>
+<tr><td>Agent wallet connections (NWC)</td><td>secp256k1 app key</td><td class="bad">Forgeable</td></tr>
+<tr><td>Lampo's receipts</td><td>BIP-340, plus a daily SLH-DSA anchor</td><td class="ok">Anchors hold</td></tr>
+</table></div>
+
+<h2>What already holds</h2>
+<ul>
+<li><b>The macaroon.</b> Aperture, Lightning Labs' L402 proxy, signs macaroons with a chain of HMAC-SHA256 under a secret root key. No elliptic curves are involved. Quantum algorithms speed up attacks on hashes and symmetric keys only modestly (Grover's algorithm gives a square-root speedup), so 256-bit values keep a wide margin.</li>
+<li><b>The proof of payment.</b> The server hashes your preimage with SHA-256 and compares it with the payment hash inside the macaroon. Recovering a preimage from its hash is a hash problem, not a curve problem.</li>
+<li><b>The connection to lampo.run.</b> HTTPS on lampo.run negotiates <code>X25519MLKEM768</code>, a hybrid of classic X25519 and ML-KEM (FIPS 203). We checked it with Go and with Node 22.22, which the pi402 extension runs on; current Chrome and Firefox offer it by default too. This matters because your credential travels in the <code>Authorization</code> header: someone who records traffic today and breaks the key exchange later could read it and spend what is left of your bundle. With ML-KEM in the exchange, the recording stays sealed. The certificate is still ECDSA, which matters only for live impersonation once a quantum computer exists, not for recordings.</li>
+</ul>
+
+<h2>What breaks</h2>
+<ul>
+<li><b>Node identities and invoices.</b> BOLT 11 invoices and node announcements are signed with secp256k1 keys whose public halves are public. Break the key and you can sign as that node.</li>
+<li><b>Channel funds.</b> A public channel announces both of its funding keys to the whole network, together with a pointer to the funding output. Those funds would be exposed for as long as the channel stays open. Private channels don't announce them.</li>
+<li><b>Privacy of past payments.</b> Connections between nodes (BOLT 8) and payment onions (BOLT 4) are encrypted with keys agreed over secp256k1. Traffic recorded today, including routes and amounts, could be read later.</li>
+<li><b>Wallet connections for agents.</b> A Nostr Wallet Connect app is authorized by a secp256k1 key, and its public key is in every request it sends. Derive the private key and you can send payment requests as that app, up to whatever the wallet allows it.</li>
+<li><b>Signed records and identities.</b> BIP-340 signatures: Nostr notes, and the receipts Lampo signs for every request.</li>
+</ul>
+
+<h2>What we changed at Lampo</h2>
+<ul>
+<li><b>Post-quantum anchors.</b> Starting with the anchor for 5 December 2026, the daily Merkle root of our receipts is also signed with SLH-DSA-SHA2-128s (FIPS 205), a hash-based signature. Our post-quantum key is bound to our current key by a record that both keys signed, timestamped with OpenTimestamps in Bitcoin block 978,882. A binding like this only counts if it predates the break, so it had to be made now. Details are in <a href="https://github.com/lamporun/l402-receipts/blob/main/SPEC.md#5-post-quantum-anchor-signatures-optional">section 5 of the receipt spec</a>; the binding is at <a href="/receipts/anchors/pq-key.json">/receipts/anchors/pq-key.json</a>.</li>
+<li><b>Hybrid TLS.</b> Caddy, the web server in front of our API, turns on <code>X25519MLKEM768</code> by default. We didn't have to change anything; we checked that it is on.</li>
+<li><b>Limits for agent wallets.</b> <a href="https://github.com/lamporun/nwc-guard">nwc-guard</a>, our open-source NWC proxy, caps each payment and the rolling spend, and asks the owner before paying a new payee. A forged request still has to pass those checks.</li>
+</ul>
+
+<h2>What you can do today</h2>
+<ul>
+<li><b>Keep bundles small.</b> An L402 credential is worth what is left in it.</li>
+<li><b>Use a current TLS stack.</b> Go 1.24 or later, OpenSSL 3.5 or later, and Node builds that ship it (we tested 22.22) offer <code>X25519MLKEM768</code> by default.</li>
+<li><b>Put limits on agent wallets:</b> a cap per payment, a daily budget and a list of allowed payees. They help today against bugs and prompt injection, and later against forged requests.</li>
+<li><b>If you sell over L402,</b> check that your server negotiates <code>X25519MLKEM768</code>, for example with <code>openssl s_client -groups X25519MLKEM768</code> from OpenSSL 3.5. If you sign anything that must stay verifiable for years, bind and timestamp a post-quantum key now.</li>
+<li><b>Coins and channels</b> need protocol changes, such as BIP 360 (P2MR outputs). An application can't fix them on its own.</li>
+</ul>
+
+<div class="box"><b>Questions or corrections?</b> Join the <a href="https://stacker.news/items/1626623">discussion on Stacker News</a> or write to <a href="mailto:contact@lampo.run">contact@lampo.run</a>.<br>
+<a class="cta" href="/">See models and prices</a></div>
+<footer><a href="/">Lampo</a> · <a href="/guides/">Guides</a> · <a href="/receipts.html">Receipts</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:contact@lampo.run">contact@lampo.run</a>
+<p class="note">Lampo is an independent project, not affiliated with Lightning Labs, Alby, Baseten or the model makers. Payments are final; answers are generated by AI and can be wrong. Not available in countries under comprehensive EU sanctions.</p></footer>
+</main></body>
+</html>

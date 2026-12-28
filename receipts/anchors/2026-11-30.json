@@ -1,0 +1,12 @@
+{
+ "v": 1,
+ "issuer": "30699c5071a8dc6b6e01e3b96d98ad8563b44b418aa85bf06dab3160baa31d50",
+ "day": "2026-11-30",
+ "count": 0,
+ "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "first_event": null,
+ "last_event": null,
+ "prev": "69523ffb93846a4ac2ab8016a6a5c6e2d3aa90c67ac14dbddca0001cf8337e55",
+ "id": "247e5fddfc0b0d26e63374359de3727c3882d57a8fc2f1671f9422e68bd421d0",
+ "sig": "7c101ebc061728488c905bc91e58d4c2dffd7f66976f713b08ef20f0bd159af39655f94ea1990fcd666fa3fc00ad0f5b1e01e6780ed9b6adcb498ed7df295c0c"
+}

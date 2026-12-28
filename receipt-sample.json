@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "seller": "lampo.run",
+  "issuer": "30699c5071a8dc6b6e01e3b96d98ad8563b44b418aa85bf06dab3160baa31d50",
+  "receipts": [
+    {
+      "v": 1,
+      "issuer": "30699c5071a8dc6b6e01e3b96d98ad8563b44b418aa85bf06dab3160baa31d50",
+      "token": "996e565d6f25445a16c8c3cec67d182d75eff0f5848c0468c5a2c5065c6955cd",
+      "payment_hash": "552cdc2887f694a248418686f7f8459bbb425ab1b1783807edace8e9939b55f8",
+      "seq": 8,
+      "event": 31,
+      "time": 1795794068,
+      "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "price_sats": 1000,
+      "source": "split",
+      "usage": {
+        "prompt": 22755,
+        "cached": 20736,
+        "completion": 55
+      },
+      "rates": {
+        "input_msat_per_ktok": 260,
+        "output_msat_per_ktok": 520,
+        "cached_input_permille": 216
+      },
+      "debit": 4406,
+      "remaining": 2483778,
+      "prev": "7f0224b814f5470564ffa1eb2fac3ded3aab9c5a0e9f2b654bf48afc5c2f1b34",
+      "id": "b63a73ec9e9b0e25d5a75a47c206859889908989cf518ac041cdb1d4f51444d1",
+      "sig": "ddffde7740376f1bbe77efdc748ed7dd1e50fe75fc28a154fa6c3bb9142f1613675261197100083e6f64aedce5a4b74f9a59bfa0766abc73ce340460a0ff4973"
+    }
+  ],
+  "proofs": {
+    "b63a73ec9e9b0e25d5a75a47c206859889908989cf518ac041cdb1d4f51444d1": {
+      "day": "2026-11-27",
+      "anchor": "8ee276ac7e03071ea1cf86e5c7540d223917515e1547c59535c514a29d80a0c6",
+      "index": 3,
+      "size": 6,
+      "path": [
+        "653d4c271e1c59c8061010a597fe12c8b3a50d2971833b568b6771daaf9db611",
+        "4f809219cc6a3b95801422029771dc59f0cfd2cbec675ba52fb9668f79c99988",
+        "7f606697cfba03c392391ba4660ddd9568f8e991a530404f69974eb215874cba"
+      ]
+    }
+  },
+  "note": "A real Lampo receipt, published as a sample: a free-trial call of 27 November 2026 with 20,736 cached prompt tokens, paid from a bundle Lampo bought itself. Its day is anchored at https://lampo.run/receipts/anchors/2026-11-27.json (OpenTimestamps proof: .ots). Check it: npx -y github:lamporun/l402-receipts check --seller https://lampo.run receipt-sample.json --bitcoin"
+}

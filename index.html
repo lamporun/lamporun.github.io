@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Lampo · AI inference paid in sats, an open experiment</title>
+<meta name="description" content="Lampo sold AI inference to agents over Bitcoin Lightning with L402. Sales are closed; the code, the tools and the lessons are open.">
+<meta property="og:title" content="Lampo · AI inference paid in sats, an open experiment">
+<meta property="og:description" content="Sales are closed; the code, the tools and the lessons are open.">
+<meta property="og:url" content="https://lampo.run/">
+<style>
+:root{--bg:#0b0d10;--card:#13171c;--ink:#e8eaed;--muted:#9aa3ad;--line:#232a31;--accent:#f7b500;--code:#0f1216}
+@media (prefers-color-scheme: light){:root{--bg:#fafaf7;--card:#ffffff;--ink:#16191d;--muted:#5d6670;--line:#e3e5e8;--accent:#b37f00;--code:#f3f4f1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+h2{font-size:1.25rem;margin:44px 0 12px}
+p{margin:0 0 12px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:640px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.25rem}.brand img{border-radius:9px}pre{position:relative}.copy{position:absolute;top:8px;right:8px;font:12px system-ui,sans-serif;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer}.copy:hover{color:var(--ink)}
+.badge{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);margin-bottom:0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.9rem}
+ol li{margin-bottom:8px}
+.note{color:var(--muted);font-size:.9rem}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;color:var(--muted);font-size:.9rem}
+a{color:var(--accent)}
+.live{display:inline-flex;align-items:center;gap:9px;margin:8px 0 0;padding:6px 13px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--muted);background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2fbf71;flex:none;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,191,113,.55)}70%{box-shadow:0 0 0 8px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.term{background:#0a0c0f;border:1px solid #232a31;border-radius:12px;margin:28px 0 0;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.term-bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid #232a31}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#353b43}
+.term-body{font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9d1d9;padding:14px 16px;min-height:230px;white-space:pre-wrap;word-break:break-word}
+.t-dim{color:#8b949e}.t-amb{color:#f7b500}.t-ok{color:#3fb950}
+.cursor{display:inline-block;width:8px;height:1.05em;background:#c9d1d9;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.dot,.cursor{animation:none}}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:26px 0 0}
+.case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.case h3{margin:0 0 6px;font-size:1.02rem}
+.case p{margin:0;color:var(--muted);font-size:.95rem}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 2px;color:var(--muted)}
+.try{background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:4px 20px 14px;margin:26px 0 0}
+.try h2{margin-top:18px}
+.try button{font:600 1rem system-ui,sans-serif;background:var(--accent);color:#16191d;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.try button:disabled{opacity:.6;cursor:default}
+.cta{display:inline-flex;align-items:center;gap:8px;font-weight:650;background:var(--accent);color:#16191d;text-decoration:none;border-radius:10px;padding:11px 20px;margin:18px 12px 0 0}
+.cta:hover{filter:brightness(1.07)}
+.try .cta{margin:4px 12px 10px 0}
+.cases{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}</style>
+</head>
+<body><main>
+<div class="top"><a class="brand" href="/"><img src="/logo.svg" alt="" width="36" height="36"><span>Lampo</span></a><span class="badge">sales closed · December 2026</span></div>
+<h1>An AI shop for agents, <span>paid in sats</span></h1>
+<p class="lead">From 22 November 2026 Lampo sold AI inference over Bitcoin Lightning: a request, an invoice, an answer. No card, no account. It worked, and nobody bought. The code, the tools and what we learned are here.</p>
+
+<h2>What came out of it</h2>
+<div class="cases">
+  <div class="case"><h3><a href="https://github.com/lamporun/lampo">lampo</a></h3><p>The whole seller: Aperture, Lightmeter and a Wavelength wallet, ready to run on a small server.</p></div>
+  <div class="case"><h3><a href="https://github.com/lamporun/l402-receipts">l402-receipts</a></h3><p>Signed usage receipts the buyer can recompute, anchored on Nostr and in Bitcoin. <a href="/receipts.html">How they work</a>.</p></div>
+  <div class="case"><h3><a href="https://github.com/lamporun/nwc-guard">nwc-guard</a></h3><p>A spending firewall between an AI agent and a Lightning wallet: payee rules, budgets, approval on your phone.</p></div>
+  <div class="case"><h3><a href="https://github.com/lamporun/l402-bridge">l402-bridge</a></h3><p>Lets any OpenAI-compatible tool pay for its own inference from a Nostr Wallet Connect wallet.</p></div>
+</div>
+
+<h2>Merged upstream</h2>
+<p>Running a real seller surfaced real bugs. Eight pull requests were merged into Lightning Labs' projects:</p>
+<ul>
+  <li><b>Aperture</b>: a usage ledger for per-request receipts (<a href="https://github.com/lightninglabs/aperture/pull/346">#346</a>)</li>
+  <li><b>Lightmeter</b>: exact token rates and cached-input pricing (<a href="https://github.com/lightninglabs/lightmeter/pull/8">#8</a>), a per-request usage ledger (<a href="https://github.com/lightninglabs/lightmeter/pull/9">#9</a>)</li>
+  <li><b>pi402</b>: spending limits that include fees (<a href="https://github.com/lightninglabs/pi-402/pull/57">#57</a>), the seller's own model menu (<a href="https://github.com/lightninglabs/pi-402/pull/55">#55</a>), cached-token debits (<a href="https://github.com/lightninglabs/pi-402/pull/54">#54</a>), current GLM models (<a href="https://github.com/lightninglabs/pi-402/pull/53">#53</a>), and a <a href="https://github.com/lightninglabs/pi-402-site/pull/5">fix to its site</a></li>
+</ul>
+
+<h2>What we learned</h2>
+<ul>
+  <li><b>The payments work.</b> An agent can pay an invoice and get its answer in one flow, with no account on either side.</li>
+  <li><b>The demand wasn't there yet.</b> Around a hundred unpaid payment requests a day, mostly directory probes, and no sales to customers. Listing an API is not distribution.</li>
+  <li><b>An unpaid invoice still costs the seller.</b> Unpaid requests filled our wallet's limit and stopped sales for eleven hours. We reported it, and the wallet's developers <a href="https://github.com/lightninglabs/wavelength/issues/1669">fixed the cause</a>.</li>
+</ul>
+
+<h2>Guides</h2>
+<ul>
+  <li><a href="/guides/l402-explained.html">L402, explained</a></li>
+  <li><a href="/guides/is-l402-quantum-safe.html">Is L402 quantum-safe?</a></li>
+  <li><a href="/guides/ai-agent-lightning-wallet.html">Give your AI agent a Lightning wallet</a></li>
+</ul>
+
+<h2 id="takeover">Want to take it further?</h2>
+<div class="case"><p>Lampo is paused, not abandoned. We're open to handing it over: the name, the domain and the private parts of the setup, with help to get it running. The open-source tools stay open. No customers or revenue come with it, and we'd rather say so first.</p>
+<p style="margin-top:12px"><a class="cta" href="mailto:contact@lampo.run?subject=Lampo">Write to us</a></p></div>
+
+<footer>
+  <a href="/guides/">Guides</a> · <a href="/receipts.html">Receipts</a> · <a href="https://github.com/lamporun">GitHub</a> · <a href="https://primal.net/p/npub1j7yzguz5g5ykrhxg57kkhutu89esmz52aknm9n0traswgwmvmlwqda8twt">Nostr</a> · <a href="https://x.com/lamporun">X</a> · <a href="mailto:contact@lampo.run">contact@lampo.run</a>
+  <p style="margin-top:8px">An independent project, not affiliated with Lightning Labs or the model providers.</p>
+</footer>
+</main></body></html>

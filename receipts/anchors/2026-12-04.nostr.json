@@ -1,0 +1,29 @@
+{
+ "event": {
+  "kind": 1,
+  "created_at": 1796429403,
+  "tags": [
+   [
+    "t",
+    "l402receipts"
+   ],
+   [
+    "x",
+    "658ac6bc9209ebaf637ce251f9d7f2c17b8978c2a77d30aaa5cf85c0bdc67068"
+   ],
+   [
+    "r",
+    "https://lampo.run/receipts/anchors/2026-12-04.json"
+   ]
+  ],
+  "content": "lampo.run usage receipts for 2026-12-04: 3 receipts, Merkle root f79f1f81cd513b6f7c88a6fc2a4e1c7a0fd851b7428951e3e803884acb803c3f.\n\nAnchor 658ac6bc9209ebaf637ce251f9d7f2c17b8978c2a77d30aaa5cf85c0bdc67068\nhttps://lampo.run/receipts/anchors/2026-12-04.json\n\nEvery debit of a prepaid L402 bundle gets a signed receipt; this note commits to all of that day's receipts.",
+  "pubkey": "30699c5071a8dc6b6e01e3b96d98ad8563b44b418aa85bf06dab3160baa31d50",
+  "id": "7cc921318458030a4cd65edd8724c35d538669903ac98bd23d192426f7bb3c43",
+  "sig": "646afc2731b80553bef9596ab1e9a7237e3fec714a2648080891026c609c057e441981725e4ad1864b187dcd3529d0704b8c3ce3a72bb5af1ce926adbc001c1b"
+ },
+ "relays": [
+  "wss://nos.lol",
+  "wss://relay.primal.net",
+  "wss://relay.damus.io"
+ ]
+}

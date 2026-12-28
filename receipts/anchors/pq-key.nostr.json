@@ -1,0 +1,28 @@
+{
+ "event": {
+  "kind": 1,
+  "created_at": 1796471864,
+  "tags": [
+   [
+    "t",
+    "l402receipts"
+   ],
+   [
+    "x",
+    "568df25a4a2001558b215b446f8cb577b29130c4b48c7c0fc2fc5b4ea3480008"
+   ],
+   [
+    "r",
+    "https://lampo.run/receipts/anchors/pq-key.json"
+   ]
+  ],
+  "content": "lampo.run post-quantum key for its usage receipts: slh-dsa-sha2-128s bff616432b8975ed37c729cac21b023796c2f89fb64b00aa49ebb00dfb2dd805. From now on each daily anchor is also signed with it (FIPS 205, hash-based). This key binding is signed by the receipts key and by the post-quantum key: https://lampo.run/receipts/anchors/pq-key.json",
+  "pubkey": "30699c5071a8dc6b6e01e3b96d98ad8563b44b418aa85bf06dab3160baa31d50",
+  "id": "936afb85605a528dd0db75123f4e68ab5983c8a789f546b87c9408fec323ecb7",
+  "sig": "d0650ac182e50308898f0fa7dc084ab71dfc2195fc0e05f066176087a513bc7b028b46392bdd819084e5c7eeaa0af7b913de9602c61c4ed47d569ad97ce08dea"
+ },
+ "relays": [
+  "wss://nos.lol",
+  "wss://relay.primal.net"
+ ]
+}

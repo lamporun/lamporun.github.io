@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e1116">
+<title>Lampo · Privacy</title>
+<style>
+:root{--bg:#0b0d10;--ink:#e8eaed;--muted:#9aa3ad;--accent:#f7b500}
+@media (prefers-color-scheme: light){:root{--bg:#fafaf7;--ink:#16191d;--muted:#5d6670;--accent:#b37f00}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+h1{margin:0 0 6px} h2{font-size:1.1rem;margin:30px 0 8px} .muted{color:var(--muted)}
+a{color:var(--accent)} mark{background:#f7b50033;color:inherit;padding:0 3px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">← Lampo</a></p>
+<h1>Privacy</h1>
+<div class="box"><strong>Lampo stopped selling in December 2026.</strong> This page is kept for the record and for bundles bought before then.</div>
+<p class="muted">Version of 29 November 2026 · information under Art. 13 GDPR</p>
+
+<h2>In short</h2>
+<p>No accounts, no cookies, no tracking. We do not store your prompts or the model's responses.</p>
+
+<h2>Controller</h2>
+<p>Unnecessary Pixels, Cesano Maderno (MB), Italy · <a href="mailto:contact@lampo.run">contact@lampo.run</a>.</p>
+
+<h2>What we process</h2>
+<ul>
+<li><b>Requests.</b> Your request passes through our server to the model provider to generate the response, and the response streams back to you. We keep neither (performance of the contract, Art. 6(1)(b)). The upstream provider processes them only to serve the request.</li>
+<li><b>Payments and usage.</b> For each bundle we keep an anonymous credential identifier, the model, the price in satoshis, the tokens used and the time. They contain no name, account or email. We keep them for 10 years for accounting and tax obligations (Art. 6(1)(c)).</li>
+<li><b>IP addresses.</b> Used in memory to limit abuse and to block access from countries under EU sanctions, by comparing them with public lists of IP ranges (legitimate interest and legal obligation, Art. 6(1)(f) and (c)). Our web server writes no general access log, and the payment gateway does not log IP addresses for normal requests; a rare error entry may include one. All server logs are deleted after 14 days.</li>
+<li><b>Usage receipts.</b> For each request we also record how its token count splits into prompt, cached and completion tokens, the rates applied and the balance left, plus the payment hash that funded the bundle, so we can give you a <a href="/receipts.html">signed receipt</a> for every debit. Receipts are shown only to whoever holds the bundle's payment preimage. Once a day we publish, on our site, on Nostr and in a Bitcoin timestamp, a single hash covering that day's receipts and their number: it reveals nothing about any request. Kept like payments and usage above (Art. 6(1)(b) and (c)).</li>
+<li><b>Free trial keys.</b> When you ask for a trial key at <code>/try</code>, your IP address (for IPv6, its /64 network) is kept in memory for at most 24 hours, to limit how many keys one address gets; it is never written to disk. For each key we store a hash of the key (not the key itself), its expiry, the tokens left, and the time and token counts of each call, so we can show you the receipts of your calls; these are deleted 7 days after the key expires (legitimate interest and performance, Art. 6(1)(f) and (b)). Trial calls are paid from a bundle Lampo bought itself, so they also appear in the usage records and receipts described above, without anything that identifies you.</li>
+<li><b>Chat page.</b> The chat at <code>/chat</code> saves your chats, your trial key and the receipts of your answers only in your browser (local storage), because the page needs them to work; they never reach us except the messages you send to get an answer, which we do not keep (see Requests). You can delete them from the page at any time. If you press "Check the anchor in Bitcoin", your browser asks mempool.space and blockstream.info for one Bitcoin block: those services see your IP address and the block number, under their own privacy policies. When you buy a bundle in the chat, our server asks our payment gateway for an invoice on your behalf and keeps, for 7 days, its payment hash, the model and a hash of a one-time claim code, so that your browser can collect the proof of payment once the invoice is paid; your IP address is used in memory only, to limit how many invoices one address can create (performance of the contract and legitimate interest, Art. 6(1)(b) and (f)). Gift links carry the bundle's key after the "#" in the address, a part that browsers do not send to any server.</li>
+<li><b>Partner links.</b> Requests made through a partner link (<code>/r/&lt;code&gt;/v1</code>) are logged without IP addresses or request headers: only the time, the path, the response status and the payment challenge, so a purchase can be credited to the partner (legitimate interest, Art. 6(1)(f)). These logs rotate and stay small.</li>
+<li><b>nwc-guard waitlist.</b> If you join the hosted nwc-guard beta through @LampoGuard_bot, we keep your Telegram chat id, username and first name to write to you about the beta (consent, Art. 6(1)(a)). Send /leave to the bot to be removed at any time.</li>
+<li><b>Partners.</b> If you join the <a href="/terms.html">partner program</a>, we store your Lightning address and your commissions and payouts, to pay you and for accounting (Art. 6(1)(b) and (c)). Your dashboard shows the address masked.</li>
+</ul>
+
+<h2>Who else is involved</h2>
+<p>The server runs in Italy (Aruba, Arezzo). Model inference is provided by Baseten in the United States, as our data processor under its data processing agreement; for requests served in real time Baseten states that it does not store inputs or outputs.</p>
+<p>The DeepSeek, Kimi (Moonshot AI), GLM (Z.ai) and Nemotron (NVIDIA) models are open-weight models run by Baseten in the United States. No data is sent to the companies that developed them or to China.</p>
+<p>Bitcoin Lightning payments are handled by our self-custodial Wavelength wallet and the Wavelength swap service operated by Lightning Labs.</p>
+
+<h2>Your rights</h2>
+<p>You can ask for access, rectification, erasure, restriction or portability of your data, or object to processing, by writing to the contact above. Since we hold no identifying data, we may be unable to link a request to you. You can complain to the Italian data protection authority (garanteprivacy.it) or the one in your country.</p>
+</main>
+</body>
+</html>
